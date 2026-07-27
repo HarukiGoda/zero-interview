@@ -1,0 +1,33 @@
+.
+├── Dockerfile
+├── buf.gen.yaml
+├── buf.yaml
+├── gen
+│   └── auth
+│       └── v1
+│           ├── auth.pb.go
+│           └── authv1connect
+│               └── auth.connect.go
+├── go.mod
+├── go.sum
+├── internal
+│   ├── auth
+│   │   ├── handler.go
+│   │   ├── model.go
+│   │   ├── repository.go
+│   │   └── service.go
+│   └── user
+│       ├── model.go
+│       ├── password.go
+│       ├── repository.go
+│       └── service.go
+├── main.go
+├── proto
+│   └── auth
+│       └── v1
+│           └── auth.proto
+├── sql
+│   └── init.sql
+└── tree.txt
+
+11 directories, 19 files
