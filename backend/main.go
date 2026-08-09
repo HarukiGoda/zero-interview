@@ -7,12 +7,20 @@ import (
 	"os"
 	"time"
 
+	"connectrpc.com/connect"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
+	"github.com/rs/cors"
 
+	"github.com/HarukiGoda/zero-interview/backend/gen/application/v1/applicationv1connect"
 	"github.com/HarukiGoda/zero-interview/backend/gen/auth/v1/authv1connect"
+	"github.com/HarukiGoda/zero-interview/backend/gen/evaluation/v1/evaluationv1connect"
+	"github.com/HarukiGoda/zero-interview/backend/gen/job/v1/jobv1connect"
 	"github.com/HarukiGoda/zero-interview/backend/gen/user/v1/userv1connect"
+	"github.com/HarukiGoda/zero-interview/backend/internal/application"
 	"github.com/HarukiGoda/zero-interview/backend/internal/auth"
+	"github.com/HarukiGoda/zero-interview/backend/internal/evaluation"
+	"github.com/HarukiGoda/zero-interview/backend/internal/job"
 	"github.com/HarukiGoda/zero-interview/backend/internal/user"
 )
 
@@ -50,6 +58,37 @@ func main() {
 	path, handler = authv1connect.NewAuthServiceHandler(authHandler)
 	mux.Handle(path, handler)
 
+	jobRepo := job.NewRepository(db)
+	jobService := job.NewService(jobRepo)
+	jobHandler := job.NewHandler(jobService)
+
+	authInterceptor := connect.WithInterceptors(auth.Interceptor(authService, nil))
+	path, handler = jobv1connect.NewJobServiceHandler(jobHandler, authInterceptor)
+	mux.Handle(path, handler)
+
+	applicatoinRepo := application.NewRepository(db)
+	applicationService := application.NewService(applicatoinRepo)
+	applicationHandler := application.NewHandler(applicationService)
+
+	path, handler = applicationv1connect.NewApplicationServiceHandler(applicationHandler, authInterceptor)
+	mux.Handle(path, handler)
+
+	evaluationRepo := evaluation.NewRepository(db)
+	evaluationService := evaluation.NewService(evaluationRepo)
+	evaluationHandler := evaluation.NewHandler(evaluationService, applicationService)
+
+	path, handler = evaluationv1connect.NewEvaluationServiceHandler(evaluationHandler, authInterceptor)
+	mux.Handle(path, handler)
+
+	c := cors.New(cors.Options{
+		AllowedOrigins:   []string{"http://localhost:3000"},
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-Requested-With", "Connect-Protocol-Version", "Connect-Timeout-Ms"},
+		AllowCredentials: true,
+	})
+
+	var handlerWithCORS http.Handler = c.Handler(mux)
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
@@ -60,7 +99,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:         addr,
-		Handler:      mux,
+		Handler:      handlerWithCORS,
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,

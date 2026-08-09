@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package job.v1;
+
+option go_package = "github.com/HarukiGoda/zero-interview/backend/gen/job/v1;jobv1";
+
+service JobService {
+  rpc CreateJob(CreateJobRequest) returns (CreateJobResponse);
+  rpc GetJob(GetJobRequest) returns (GetJobResponse){
+      option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ListJobs(ListJobsRequest) returns (ListJobsResponse) {
+      option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // rpc DeleteJob(DeleteJobRequest) returns (DeleteJobResponse);
+}
+
+message Job {
+  string job_id = 1;
+  string title = 2;
+  string description = 3;
+  string status = 4;
+}
+
+// userID will be provided by interceptors
+message CreateJobRequest {
+    Job job = 1;
+}
+
+message CreateJobResponse {
+  string job_id = 1;
+}
+
+message GetJobRequest {
+  string job_id = 1;
+}
+
+message GetJobResponse {
+  Job job = 1;
+}
+
+message ListJobsRequest {
+}
+
+message ListJobsResponse {
+  repeated Job jobs = 1;
+}

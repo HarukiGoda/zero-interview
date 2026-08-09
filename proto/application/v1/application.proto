@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package application.v1;
+
+option go_package = "github.com/HarukiGoda/zero-interview/backend/gen/application/v1;applicationv1";
+
+import "google/protobuf/timestamp.proto";
+
+service ApplicationService {
+    rpc GetApplication (GetApplicationRequest) returns (GetApplicationResponse){
+        option idempotency_level = NO_SIDE_EFFECTS;
+    }
+    rpc ListApplications (ListApplicationsRequest) returns (ListApplicationsResponse){
+        option idempotency_level = NO_SIDE_EFFECTS;
+    }
+    rpc CreateApplication (CreateApplicationRequest) returns (CreateApplicationResponse);
+}
+
+message Application {
+    string id = 1;
+    string job_id = 2;
+    string name = 3;
+    string email = 4;
+    string resume = 5;
+    string status = 6;
+    google.protobuf.Timestamp created_at = 7;
+    google.protobuf.Timestamp updated_at = 8;
+}
+
+message GetApplicationRequest {
+    string application_id = 1;
+}
+
+message GetApplicationResponse {
+    Application application = 1;
+}
+
+message ListApplicationsRequest {
+    string job_id = 1;
+}
+
+message ListApplicationsResponse {
+    repeated Application applications = 1;
+}
+
+message CreateApplicationRequest {
+    Application application = 1;
+}
+
+message CreateApplicationResponse {
+    Application application = 1;
+}

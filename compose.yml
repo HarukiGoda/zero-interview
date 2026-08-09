@@ -1,28 +1,42 @@
 services:
     front:
         build:
-          context: ./front
-          dockerfile: Dockerfile
+            context: ./front
+            dockerfile: Dockerfile
+        depends_on:
+            backend:
+                condition: service_started
+            proto:
+                condition: service_completed_successfully
         volumes:
             - type: bind
               source: ./front
               target: /app
+            # - type: volume
+            #   target: /app/node_modules
+            - type: volume
+              target: /app/.next
         working_dir: /app
-        command: sleep infinity
+        command: sh -c "bun i && bun run dev"
         ports:
-          - "3000:3000"
+            - "3000:3000"
     backend:
         build:
-          context: ./backend
-          dockerfile: Dockerfile
+            context: ./backend
+            dockerfile: Dockerfile
+        depends_on:
+            postgres:
+                condition: service_started
+            proto:
+                condition: service_completed_successfully
         volumes:
             - type: bind
               source: ./backend
               target: /app
         working_dir: /app
-        command: sleep infinity
+        command: air
         ports:
-          - "8000:8000"
+            - "8080:8080"
     postgres:
         image: postgres:15
         environment:
@@ -34,4 +48,14 @@ services:
               source: ./postgres/init.sql
               target: /docker-entrypoint-initdb.d/init.sql
         ports:
-          - "5432:5432"
+            - "5432:5432"
+    proto:
+        build:
+            context: ./backend
+            dockerfile: Dockerfile
+        volumes:
+            - type: bind
+              source: .
+              target: /app
+        working_dir: /app
+        command: buf generate

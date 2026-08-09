@@ -6,7 +6,9 @@ option go_package = "github.com/HarukiGoda/zero-interview/backend/gen/user/v1;us
 
 service UserService {
   rpc Register(RegisterRequest) returns (RegisterResponse);
-  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse){
+      option idempotency_level = NO_SIDE_EFFECTS;
+  }
   rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
   // rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
 }

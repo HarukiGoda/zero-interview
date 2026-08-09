@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
@@ -27,7 +28,7 @@ func (h *Handler) Login(
 	ctx context.Context,
 	req *connect.Request[authv1.LoginRequest],
 ) (*connect.Response[authv1.LoginResponse], error) {
-	// log.Printf("Login request: %v", req.Msg)
+	log.Printf("Login request: %v", req.Msg)
 
 	if req.HTTPMethod() != http.MethodPost {
 		return nil, connect.NewError(connect.CodeUnimplemented, fmt.Errorf("method not allowed"))
@@ -44,7 +45,7 @@ func (h *Handler) Login(
 
 	cookie := http.Cookie{
 		Name:     "session_token",
-		Value:    session.Token,
+		Value:    session.ID.String(),
 		Expires:  session.ExpiresAt,
 		HttpOnly: true,
 		Secure:   false, // true in production

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package evaluation.v1;
+
+option go_package = "github.com/HarukiGoda/zero-interview/backend/gen/evaluation/v1;evaluationv1";
+
+import "google/protobuf/timestamp.proto";
+
+service EvaluationService {
+    rpc GetEvaluation (GetEvaluationRequest) returns (GetEvaluationResponse) {
+        option idempotency_level = NO_SIDE_EFFECTS;
+    }
+    rpc ListEvaluations (ListEvaluationsRequest) returns (ListEvaluationsResponse) {
+        option idempotency_level = NO_SIDE_EFFECTS;
+    }
+}
+
+message Evaluation {
+    string id = 1;
+    string application_id = 2;
+    int32 score = 3;
+    string summary = 4;
+    string concerns = 5;
+    google.protobuf.Timestamp created_at = 6;
+}
+
+message GetEvaluationRequest {
+    string id = 1;
+}
+
+message GetEvaluationResponse {
+    Evaluation evaluation = 1;
+}
+
+message ListEvaluationsRequest {
+    string job_id = 1;
+    // int32 page_size = 2;
+    // string page_token = 3;
+}
+
+message ListEvaluationsResponse {
+    repeated Evaluation evaluations = 1;
+    // string next_page_token = 2;
+}

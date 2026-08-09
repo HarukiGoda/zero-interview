@@ -7,18 +7,20 @@ import (
 	"connectrpc.com/connect"
 )
 
-// AuthInterceptor is a Connect interceptor that checks for a valid session cookie in the request headers.
+// Interceptor is a Connect interceptor that checks for a valid session cookie in the request headers.
 // If a valid session is found, it adds the session to the context for use in downstream handlers.
 // If no valid session is found, it returns an unauthenticated error.
-func AuthInterceptor(service *Service) connect.UnaryInterceptorFunc {
+func Interceptor(service *Service, exceptions []string) connect.UnaryInterceptorFunc {
 	return func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(
 			ctx context.Context,
 			req connect.AnyRequest,
 		) (connect.AnyResponse, error) {
-			// if req.Spec().Procedure == "/auth.v1.AuthService/Login" {
-			//     return next(ctx, req)
-			// }
+			for _, exception := range exceptions {
+				if req.Spec().Procedure == exception {
+					return next(ctx, req)
+				}
+			}
 
 			cookieHeader := req.Header().Get("Cookie")
 
@@ -37,9 +39,9 @@ func AuthInterceptor(service *Service) connect.UnaryInterceptorFunc {
 				return nil, connect.NewError(connect.CodeUnauthenticated, err)
 			}
 
-			log.Printf("Valid session found for user: %d\n", session.UserID)
+			log.Printf("Valid session found for user: %s\n", session.UserID)
 
-			ctx = context.WithValue(ctx, "session", session)
+			ctx = WithUserID(ctx, session.UserID)
 
 			return next(ctx, req)
 		}

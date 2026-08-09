@@ -32,13 +32,13 @@ func (s *Service) Login(ctx context.Context, email, password string, sessionDura
 		return nil, errors.New("invalid email or password")
 	}
 
-	token, err := generateSecureToken(32)
-	if err != nil {
-		return nil, err
-	}
+	// token, err := generateSecureToken(32)
+	// if err != nil {
+	// 	return nil, err
+	// }
 
 	expiresAt := time.Now().Add(sessionDuration)
-	session, err := s.authRepo.CreateSession(ctx, u.ID, token, expiresAt)
+	session, err := s.authRepo.CreateSession(ctx, u.ID, expiresAt)
 	if err != nil {
 		return nil, err
 	}

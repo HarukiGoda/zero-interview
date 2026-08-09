@@ -7,9 +7,9 @@ import (
 )
 
 type Session struct {
-	ID        uuid.UUID `db:"id"`
-	UserID    int       `db:"user_id"`
-	Token     string    `db:"token"`
+	ID     uuid.UUID `db:"id"`
+	UserID string    `db:"user_id"`
+	// Token     string    `db:"token"`
 	CreatedAt time.Time `db:"created_at"`
 	ExpiresAt time.Time `db:"expires_at"`
 }

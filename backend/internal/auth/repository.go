@@ -17,15 +17,15 @@ func NewRepository(db *sqlx.DB) *Repository {
 	return &Repository{db: db}
 }
 
-func (r *Repository) CreateSession(ctx context.Context, userID int, token string, expiresAt time.Time) (*Session, error) {
+func (r *Repository) CreateSession(ctx context.Context, userID int, expiresAt time.Time) (*Session, error) {
 	query := `
-		INSERT INTO sessions (user_id, token, expires_at)
-		VALUES ($1, $2, $3)
-		RETURNING id, user_id, token, created_at, expires_at
+		INSERT INTO sessions (user_id, expires_at)
+		VALUES ($1, $2)
+		RETURNING id, user_id, created_at, expires_at
 	`
 
 	var session Session
-	err := r.db.GetContext(ctx, &session, query, userID, token, expiresAt)
+	err := r.db.GetContext(ctx, &session, query, userID, expiresAt)
 	if err != nil {
 		return nil, err
 	}
