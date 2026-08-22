@@ -34,3 +34,17 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# 依存関係（モジュール）
+node_modules/
+
+# Next.js のビルド成果物
+.next/
+out/
+
+# 環境変数など
+.env
+.env.local
+
+# OSのゴミファイル
+.DS_Store
+Thumbs.db
