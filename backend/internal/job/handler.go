@@ -43,3 +43,28 @@ func (h *Handler) CreateJob(ctx context.Context, req *connect.Request[jobv1.Crea
 	res := connect.NewResponse(&jobv1.CreateJobResponse{JobId: job.ID})
 	return res, nil
 }
+
+func (h *Handler) ListJobs(ctx context.Context, req *connect.Request[jobv1.ListJobsRequest]) (*connect.Response[jobv1.ListJobsResponse], error) {
+	userID, err := auth.GetUserID(ctx)
+	if err != nil {
+		return nil, connect.NewError(connect.CodeUnauthenticated, err)
+	}
+
+	jobs, err := h.service.ListJobs(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	value := make([]*jobv1.Job, len(jobs))
+	for i, job := range jobs {
+		value[i] = &jobv1.Job{
+			JobId:       job.ID,
+			Title:       job.Title,
+			Description: job.Description,
+			Status:      job.Status,
+		}
+	}
+
+	res := connect.NewResponse(&jobv1.ListJobsResponse{Jobs: value})
+	return res, nil
+}

@@ -68,7 +68,7 @@ func main() {
 
 	applicatoinRepo := application.NewRepository(db)
 	applicationService := application.NewService(applicatoinRepo)
-	applicationHandler := application.NewHandler(applicationService)
+	applicationHandler := application.NewHandler(applicationService, jobService)
 
 	path, handler = applicationv1connect.NewApplicationServiceHandler(applicationHandler, authInterceptor)
 	mux.Handle(path, handler)

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CreateApplicationRequest, CreateApplicationResponse, GetApplicationRequest, GetApplicationResponse, ListApplicationsRequest, ListApplicationsResponse } from "./application_pb.js";
+import { CreateApplicationRequest, CreateApplicationResponse, GetApplicationRequest, GetApplicationResponse, ListAllApplicationsRequest, ListAllApplicationsResponse, ListApplicationsRequest, ListApplicationsResponse } from "./application_pb.js";
 import { MethodIdempotency, MethodKind } from "@bufbuild/protobuf";
 
 /**
@@ -40,6 +40,16 @@ export const ApplicationService = {
       I: CreateApplicationRequest,
       O: CreateApplicationResponse,
       kind: MethodKind.Unary,
+    },
+    /**
+     * @generated from rpc application.v1.ApplicationService.ListAllApplications
+     */
+    listAllApplications: {
+      name: "ListAllApplications",
+      I: ListAllApplicationsRequest,
+      O: ListAllApplicationsResponse,
+      kind: MethodKind.Unary,
+      idempotency: MethodIdempotency.NoSideEffects,
     },
   }
 };

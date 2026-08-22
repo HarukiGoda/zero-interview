@@ -16,3 +16,7 @@ export const listApplications: typeof ApplicationService["method"]["listApplicat
  * @generated from rpc application.v1.ApplicationService.CreateApplication
  */
 export const createApplication: typeof ApplicationService["method"]["createApplication"];
+/**
+ * @generated from rpc application.v1.ApplicationService.ListAllApplications
+ */
+export const listAllApplications: typeof ApplicationService["method"]["listAllApplications"];

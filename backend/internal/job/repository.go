@@ -51,14 +51,15 @@ func (r *Repository) GetJobByID(ctx context.Context, id string) (*Job, error) {
 }
 
 // todo: implement filtering and pagination
-func (r *Repository) ListJobs(ctx context.Context) ([]*Job, error) {
+func (r *Repository) ListJobs(ctx context.Context, userID string) ([]*Job, error) {
 	query := `
 		SELECT id, user_id, title, description, status, created_at, updated_at
 		FROM jobs
+		WHERE user_id = $1
 	`
 
 	jobs := []*Job{}
-	if err := r.db.SelectContext(ctx, &jobs, query); err != nil {
+	if err := r.db.SelectContext(ctx, &jobs, query, userID); err != nil {
 		return nil, err
 	}
 

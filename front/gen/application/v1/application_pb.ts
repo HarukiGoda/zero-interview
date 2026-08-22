@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file application/v1/application.proto.
  */
 export const file_application_v1_application: GenFile = /*@__PURE__*/
-  fileDesc("CiBhcHBsaWNhdGlvbi92MS9hcHBsaWNhdGlvbi5wcm90bxIOYXBwbGljYXRpb24udjEixgEKC0FwcGxpY2F0aW9uEgoKAmlkGAEgASgJEg4KBmpvYl9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBWVtYWlsGAQgASgJEg4KBnJlc3VtZRgFIAEoCRIOCgZzdGF0dXMYBiABKAkSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiLwoVR2V0QXBwbGljYXRpb25SZXF1ZXN0EhYKDmFwcGxpY2F0aW9uX2lkGAEgASgJIkoKFkdldEFwcGxpY2F0aW9uUmVzcG9uc2USMAoLYXBwbGljYXRpb24YASABKAsyGy5hcHBsaWNhdGlvbi52MS5BcHBsaWNhdGlvbiIpChdMaXN0QXBwbGljYXRpb25zUmVxdWVzdBIOCgZqb2JfaWQYASABKAkiTQoYTGlzdEFwcGxpY2F0aW9uc1Jlc3BvbnNlEjEKDGFwcGxpY2F0aW9ucxgBIAMoCzIbLmFwcGxpY2F0aW9uLnYxLkFwcGxpY2F0aW9uIkwKGENyZWF0ZUFwcGxpY2F0aW9uUmVxdWVzdBIwCgthcHBsaWNhdGlvbhgBIAEoCzIbLmFwcGxpY2F0aW9uLnYxLkFwcGxpY2F0aW9uIk0KGUNyZWF0ZUFwcGxpY2F0aW9uUmVzcG9uc2USMAoLYXBwbGljYXRpb24YASABKAsyGy5hcHBsaWNhdGlvbi52MS5BcHBsaWNhdGlvbjLQAgoSQXBwbGljYXRpb25TZXJ2aWNlEmQKDkdldEFwcGxpY2F0aW9uEiUuYXBwbGljYXRpb24udjEuR2V0QXBwbGljYXRpb25SZXF1ZXN0GiYuYXBwbGljYXRpb24udjEuR2V0QXBwbGljYXRpb25SZXNwb25zZSIDkAIBEmoKEExpc3RBcHBsaWNhdGlvbnMSJy5hcHBsaWNhdGlvbi52MS5MaXN0QXBwbGljYXRpb25zUmVxdWVzdBooLmFwcGxpY2F0aW9uLnYxLkxpc3RBcHBsaWNhdGlvbnNSZXNwb25zZSIDkAIBEmgKEUNyZWF0ZUFwcGxpY2F0aW9uEiguYXBwbGljYXRpb24udjEuQ3JlYXRlQXBwbGljYXRpb25SZXF1ZXN0GikuYXBwbGljYXRpb24udjEuQ3JlYXRlQXBwbGljYXRpb25SZXNwb25zZUJPWk1naXRodWIuY29tL0hhcnVraUdvZGEvemVyby1pbnRlcnZpZXcvYmFja2VuZC9nZW4vYXBwbGljYXRpb24vdjE7YXBwbGljYXRpb252MWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("CiBhcHBsaWNhdGlvbi92MS9hcHBsaWNhdGlvbi5wcm90bxIOYXBwbGljYXRpb24udjEixgEKC0FwcGxpY2F0aW9uEgoKAmlkGAEgASgJEg4KBmpvYl9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBWVtYWlsGAQgASgJEg4KBnJlc3VtZRgFIAEoCRIOCgZzdGF0dXMYBiABKAkSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiLwoVR2V0QXBwbGljYXRpb25SZXF1ZXN0EhYKDmFwcGxpY2F0aW9uX2lkGAEgASgJIkoKFkdldEFwcGxpY2F0aW9uUmVzcG9uc2USMAoLYXBwbGljYXRpb24YASABKAsyGy5hcHBsaWNhdGlvbi52MS5BcHBsaWNhdGlvbiIpChdMaXN0QXBwbGljYXRpb25zUmVxdWVzdBIOCgZqb2JfaWQYASABKAkiTQoYTGlzdEFwcGxpY2F0aW9uc1Jlc3BvbnNlEjEKDGFwcGxpY2F0aW9ucxgBIAMoCzIbLmFwcGxpY2F0aW9uLnYxLkFwcGxpY2F0aW9uIkwKGENyZWF0ZUFwcGxpY2F0aW9uUmVxdWVzdBIwCgthcHBsaWNhdGlvbhgBIAEoCzIbLmFwcGxpY2F0aW9uLnYxLkFwcGxpY2F0aW9uIk0KGUNyZWF0ZUFwcGxpY2F0aW9uUmVzcG9uc2USMAoLYXBwbGljYXRpb24YASABKAsyGy5hcHBsaWNhdGlvbi52MS5BcHBsaWNhdGlvbiItChpMaXN0QWxsQXBwbGljYXRpb25zUmVxdWVzdBIPCgdqb2JfaWRzGAEgAygJIlAKG0xpc3RBbGxBcHBsaWNhdGlvbnNSZXNwb25zZRIxCgxhcHBsaWNhdGlvbnMYASADKAsyGy5hcHBsaWNhdGlvbi52MS5BcHBsaWNhdGlvbjLFAwoSQXBwbGljYXRpb25TZXJ2aWNlEmQKDkdldEFwcGxpY2F0aW9uEiUuYXBwbGljYXRpb24udjEuR2V0QXBwbGljYXRpb25SZXF1ZXN0GiYuYXBwbGljYXRpb24udjEuR2V0QXBwbGljYXRpb25SZXNwb25zZSIDkAIBEmoKEExpc3RBcHBsaWNhdGlvbnMSJy5hcHBsaWNhdGlvbi52MS5MaXN0QXBwbGljYXRpb25zUmVxdWVzdBooLmFwcGxpY2F0aW9uLnYxLkxpc3RBcHBsaWNhdGlvbnNSZXNwb25zZSIDkAIBEmgKEUNyZWF0ZUFwcGxpY2F0aW9uEiguYXBwbGljYXRpb24udjEuQ3JlYXRlQXBwbGljYXRpb25SZXF1ZXN0GikuYXBwbGljYXRpb24udjEuQ3JlYXRlQXBwbGljYXRpb25SZXNwb25zZRJzChNMaXN0QWxsQXBwbGljYXRpb25zEiouYXBwbGljYXRpb24udjEuTGlzdEFsbEFwcGxpY2F0aW9uc1JlcXVlc3QaKy5hcHBsaWNhdGlvbi52MS5MaXN0QWxsQXBwbGljYXRpb25zUmVzcG9uc2UiA5ACAUJPWk1naXRodWIuY29tL0hhcnVraUdvZGEvemVyby1pbnRlcnZpZXcvYmFja2VuZC9nZW4vYXBwbGljYXRpb24vdjE7YXBwbGljYXRpb252MWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message application.v1.Application
@@ -169,6 +169,40 @@ export const CreateApplicationResponseSchema: GenMessage<CreateApplicationRespon
   messageDesc(file_application_v1_application, 6);
 
 /**
+ * @generated from message application.v1.ListAllApplicationsRequest
+ */
+export type ListAllApplicationsRequest = Message<"application.v1.ListAllApplicationsRequest"> & {
+  /**
+   * @generated from field: repeated string job_ids = 1;
+   */
+  jobIds: string[];
+};
+
+/**
+ * Describes the message application.v1.ListAllApplicationsRequest.
+ * Use `create(ListAllApplicationsRequestSchema)` to create a new message.
+ */
+export const ListAllApplicationsRequestSchema: GenMessage<ListAllApplicationsRequest> = /*@__PURE__*/
+  messageDesc(file_application_v1_application, 7);
+
+/**
+ * @generated from message application.v1.ListAllApplicationsResponse
+ */
+export type ListAllApplicationsResponse = Message<"application.v1.ListAllApplicationsResponse"> & {
+  /**
+   * @generated from field: repeated application.v1.Application applications = 1;
+   */
+  applications: Application[];
+};
+
+/**
+ * Describes the message application.v1.ListAllApplicationsResponse.
+ * Use `create(ListAllApplicationsResponseSchema)` to create a new message.
+ */
+export const ListAllApplicationsResponseSchema: GenMessage<ListAllApplicationsResponse> = /*@__PURE__*/
+  messageDesc(file_application_v1_application, 8);
+
+/**
  * @generated from service application.v1.ApplicationService
  */
 export const ApplicationService: GenService<{
@@ -195,6 +229,14 @@ export const ApplicationService: GenService<{
     methodKind: "unary";
     input: typeof CreateApplicationRequestSchema;
     output: typeof CreateApplicationResponseSchema;
+  },
+  /**
+   * @generated from rpc application.v1.ApplicationService.ListAllApplications
+   */
+  listAllApplications: {
+    methodKind: "unary";
+    input: typeof ListAllApplicationsRequestSchema;
+    output: typeof ListAllApplicationsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_application_v1_application, 0);

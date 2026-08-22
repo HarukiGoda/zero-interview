@@ -14,6 +14,10 @@ service ApplicationService {
         option idempotency_level = NO_SIDE_EFFECTS;
     }
     rpc CreateApplication (CreateApplicationRequest) returns (CreateApplicationResponse);
+
+    rpc ListAllApplications (ListAllApplicationsRequest) returns (ListAllApplicationsResponse){
+        option idempotency_level = NO_SIDE_EFFECTS;
+    }
 }
 
 message Application {
@@ -49,4 +53,12 @@ message CreateApplicationRequest {
 
 message CreateApplicationResponse {
     Application application = 1;
+}
+
+message ListAllApplicationsRequest {
+    repeated string job_ids = 1;
+}
+
+message ListAllApplicationsResponse {
+    repeated Application applications = 1;
 }

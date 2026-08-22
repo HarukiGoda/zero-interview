@@ -16,9 +16,10 @@ type Handler struct {
 	jobService *job.Service
 }
 
-func NewHandler(service *Service) *Handler {
+func NewHandler(service *Service, jobService *job.Service) *Handler {
 	return &Handler{
-		service: service,
+		service:    service,
+		jobService: jobService,
 	}
 }
 
@@ -129,4 +130,53 @@ func (h *Handler) ListApplications(ctx context.Context, req *connect.Request[app
 	}
 
 	return connect.NewResponse(&applicationv1.ListApplicationsResponse{Applications: res}), nil
+}
+
+func (h *Handler) ListAllApplications(ctx context.Context, req *connect.Request[applicationv1.ListAllApplicationsRequest]) (*connect.Response[applicationv1.ListAllApplicationsResponse], error) {
+	userID, err := auth.GetUserID(ctx)
+
+	if err != nil || userID == "" {
+		return nil, connect.NewError(connect.CodeUnauthenticated, err)
+	}
+
+	jobIDs := req.Msg.GetJobIds()
+	if len(jobIDs) == 0 {
+		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("job_ids is required"))
+	}
+
+	var applications []*Application
+
+	for _, jobID := range jobIDs {
+		job, err := h.jobService.GetJob(ctx, jobID)
+		if err != nil || job == nil {
+			return nil, connect.NewError(connect.CodeNotFound, err)
+		}
+
+		if job.UserID != userID {
+			return nil, connect.NewError(connect.CodePermissionDenied, errors.New("permission denied"))
+		}
+
+		app, err := h.service.ListApplicationsByJobID(ctx, jobID)
+
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+
+		applications = append(applications, app...)
+	}
+
+	var res []*applicationv1.Application
+	for _, app := range applications {
+		res = append(res, &applicationv1.Application{
+			Id:        app.ID,
+			JobId:     app.JobID,
+			Status:    app.Status,
+			Name:      app.Name,
+			Email:     app.Email,
+			CreatedAt: timestamppb.New(app.CreatedAt),
+			UpdatedAt: timestamppb.New(app.UpdatedAt),
+		})
+	}
+
+	return connect.NewResponse(&applicationv1.ListAllApplicationsResponse{Applications: res}), nil
 }

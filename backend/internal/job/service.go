@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"log"
 
 	"connectrpc.com/connect"
 )
@@ -43,10 +44,11 @@ func (s *Service) GetJob(ctx context.Context, id string) (*Job, error) {
 	return job, nil
 }
 
-func (s *Service) ListJobs(ctx context.Context) ([]*Job, error) {
-	jobs, err := s.repo.ListJobs(ctx)
+func (s *Service) ListJobs(ctx context.Context, userID string) ([]*Job, error) {
+	jobs, err := s.repo.ListJobs(ctx, userID)
 
 	if err != nil {
+		log.Print(err.Error())
 		return nil, connect.NewError(connect.CodeInternal, fmt.Errorf("failed to list jobs"))
 	}
 

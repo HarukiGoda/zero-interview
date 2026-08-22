@@ -7,6 +7,12 @@ import { useState, type ReactNode } from "react"
 
 const transport = createConnectTransport({
   baseUrl: "http://localhost:8080",
+  fetch: (input, init) => {
+    return fetch(input, {
+      ...init,
+      credentials: "include",
+    })
+  },
 })
 
 export function ApiProvider({ children }: { children: ReactNode }) {

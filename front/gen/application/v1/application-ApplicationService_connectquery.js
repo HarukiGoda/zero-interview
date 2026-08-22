@@ -18,3 +18,8 @@ export const listApplications = ApplicationService.method.listApplications;
  * @generated from rpc application.v1.ApplicationService.CreateApplication
  */
 export const createApplication = ApplicationService.method.createApplication;
+
+/**
+ * @generated from rpc application.v1.ApplicationService.ListAllApplications
+ */
+export const listAllApplications = ApplicationService.method.listAllApplications;

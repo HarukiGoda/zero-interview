@@ -34,7 +34,7 @@ func (r *Repository) CreateSession(ctx context.Context, userID int, expiresAt ti
 }
 
 func (r *Repository) FindSessionByToken(ctx context.Context, token string) (*Session, error) {
-	query := `SELECT id, user_id, token, created_at, expires_at FROM sessions WHERE token = $1`
+	query := `SELECT id, user_id, created_at, expires_at FROM sessions WHERE id = $1`
 
 	var session Session
 	err := r.db.GetContext(ctx, &session, query, token)

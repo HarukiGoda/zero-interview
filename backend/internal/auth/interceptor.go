@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"log"
+	"net/http"
 
 	"connectrpc.com/connect"
 )
@@ -24,10 +25,19 @@ func Interceptor(service *Service, exceptions []string) connect.UnaryInterceptor
 
 			cookieHeader := req.Header().Get("Cookie")
 
+			httpReq := &http.Request{Header: req.Header()}
+			cookie, err := httpReq.Cookie("session_token")
+
+			if err != nil || cookie == nil {
+				log.Printf("No session cookie found in request headers: %s\n", cookieHeader)
+				return nil, connect.NewError(connect.CodeUnauthenticated, err)
+			}
+
 			log.Printf("Incoming procedure: %s\n", req.Spec().Procedure)
 			log.Printf("Cookie header: %s\n", cookieHeader)
+			log.Printf("Session cookie: %v\n", cookie.Value)
 
-			session, err := service.ValidateSession(ctx, cookieHeader)
+			session, err := service.ValidateSession(ctx, cookie.Value)
 
 			if err != nil {
 				log.Printf("Error validating session: %v\n", err)
